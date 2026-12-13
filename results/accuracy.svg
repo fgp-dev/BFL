@@ -1,0 +1,200 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="790" height="1652" viewBox="0 0 790 1652">
+<rect width="790" height="1652" fill="#fff"/>
+<g font-family="sans-serif" font-size="13" fill="#172a3a">
+<text x="14" y="23" font-size="19">Held-out bit accuracy across ten seeds</text>
+<rect x="14" y="39" width="12" height="12" fill="#173956"/>
+<text x="31" y="50">bfl</text>
+<rect x="123" y="39" width="12" height="12" fill="#64748b"/>
+<text x="140" y="50">lookup</text>
+<rect x="232" y="39" width="12" height="12" fill="#16a34a"/>
+<text x="249" y="50">tree</text>
+<rect x="341" y="39" width="12" height="12" fill="#a855f7"/>
+<text x="358" y="50">mlp</text>
+<rect x="450" y="39" width="12" height="12" fill="#c2410c"/>
+<text x="467" y="50">bnn</text>
+<rect x="559" y="39" width="12" height="12" fill="#be123c"/>
+<text x="576" y="50">random_search</text>
+<rect x="668" y="39" width="12" height="12" fill="#0891b2"/>
+<text x="685" y="50">logic_softmax</text>
+<line x1="225" y1="80" x2="225" y2="1642" stroke="#e2e8f0"/>
+<text x="225" y="75" text-anchor="middle">0%</text>
+<line x1="331" y1="80" x2="331" y2="1642" stroke="#e2e8f0"/>
+<text x="331" y="75" text-anchor="middle">20%</text>
+<line x1="437" y1="80" x2="437" y2="1642" stroke="#e2e8f0"/>
+<text x="437" y="75" text-anchor="middle">40%</text>
+<line x1="543" y1="80" x2="543" y2="1642" stroke="#e2e8f0"/>
+<text x="543" y="75" text-anchor="middle">60%</text>
+<line x1="649" y1="80" x2="649" y2="1642" stroke="#e2e8f0"/>
+<text x="649" y="75" text-anchor="middle">80%</text>
+<line x1="755" y1="80" x2="755" y2="1642" stroke="#e2e8f0"/>
+<text x="755" y="75" text-anchor="middle">100%</text>
+<text x="14" y="108">and</text>
+<rect x="225" y="84" width="528.344" height="7" fill="#173956"><title>bfl 99.69%</title></rect>
+<rect x="225" y="93" width="393.359" height="7" fill="#64748b"><title>lookup 74.22%</title></rect>
+<rect x="225" y="102" width="530.000" height="7" fill="#16a34a"><title>tree 100.00%</title></rect>
+<rect x="225" y="111" width="530.000" height="7" fill="#a855f7"><title>mlp 100.00%</title></rect>
+<rect x="225" y="120" width="480.312" height="7" fill="#c2410c"><title>bnn 90.62%</title></rect>
+<rect x="225" y="129" width="414.062" height="7" fill="#be123c"><title>random_search 78.12%</title></rect>
+<rect x="225" y="138" width="422.344" height="7" fill="#0891b2"><title>logic_softmax 79.69%</title></rect>
+<text x="14" y="182">or</text>
+<rect x="225" y="158" width="526.688" height="7" fill="#173956"><title>bfl 99.38%</title></rect>
+<rect x="225" y="167" width="403.297" height="7" fill="#64748b"><title>lookup 76.09%</title></rect>
+<rect x="225" y="176" width="530.000" height="7" fill="#16a34a"><title>tree 100.00%</title></rect>
+<rect x="225" y="185" width="530.000" height="7" fill="#a855f7"><title>mlp 100.00%</title></rect>
+<rect x="225" y="194" width="496.875" height="7" fill="#c2410c"><title>bnn 93.75%</title></rect>
+<rect x="225" y="203" width="399.984" height="7" fill="#be123c"><title>random_search 75.47%</title></rect>
+<rect x="225" y="212" width="438.906" height="7" fill="#0891b2"><title>logic_softmax 82.81%</title></rect>
+<text x="14" y="256">xor</text>
+<rect x="225" y="232" width="527.516" height="7" fill="#173956"><title>bfl 99.53%</title></rect>
+<rect x="225" y="241" width="263.344" height="7" fill="#64748b"><title>lookup 49.69%</title></rect>
+<rect x="225" y="250" width="483.625" height="7" fill="#16a34a"><title>tree 91.25%</title></rect>
+<rect x="225" y="259" width="527.516" height="7" fill="#a855f7"><title>mlp 99.53%</title></rect>
+<rect x="225" y="268" width="265.000" height="7" fill="#c2410c"><title>bnn 50.00%</title></rect>
+<rect x="225" y="277" width="366.031" height="7" fill="#be123c"><title>random_search 69.06%</title></rect>
+<rect x="225" y="286" width="302.266" height="7" fill="#0891b2"><title>logic_softmax 57.03%</title></rect>
+<text x="14" y="330">nand</text>
+<rect x="225" y="306" width="530.000" height="7" fill="#173956"><title>bfl 100.00%</title></rect>
+<rect x="225" y="315" width="393.359" height="7" fill="#64748b"><title>lookup 74.22%</title></rect>
+<rect x="225" y="324" width="530.000" height="7" fill="#16a34a"><title>tree 100.00%</title></rect>
+<rect x="225" y="333" width="530.000" height="7" fill="#a855f7"><title>mlp 100.00%</title></rect>
+<rect x="225" y="342" width="486.938" height="7" fill="#c2410c"><title>bnn 91.88%</title></rect>
+<rect x="225" y="351" width="433.938" height="7" fill="#be123c"><title>random_search 81.88%</title></rect>
+<rect x="225" y="360" width="418.203" height="7" fill="#0891b2"><title>logic_softmax 78.91%</title></rect>
+<text x="14" y="404">nor</text>
+<rect x="225" y="380" width="525.859" height="7" fill="#173956"><title>bfl 99.22%</title></rect>
+<rect x="225" y="389" width="403.297" height="7" fill="#64748b"><title>lookup 76.09%</title></rect>
+<rect x="225" y="398" width="530.000" height="7" fill="#16a34a"><title>tree 100.00%</title></rect>
+<rect x="225" y="407" width="530.000" height="7" fill="#a855f7"><title>mlp 100.00%</title></rect>
+<rect x="225" y="416" width="480.312" height="7" fill="#c2410c"><title>bnn 90.62%</title></rect>
+<rect x="225" y="425" width="404.125" height="7" fill="#be123c"><title>random_search 76.25%</title></rect>
+<rect x="225" y="434" width="438.078" height="7" fill="#0891b2"><title>logic_softmax 82.66%</title></rect>
+<text x="14" y="478">xnor</text>
+<rect x="225" y="454" width="521.719" height="7" fill="#173956"><title>bfl 98.44%</title></rect>
+<rect x="225" y="463" width="268.312" height="7" fill="#64748b"><title>lookup 50.62%</title></rect>
+<rect x="225" y="472" width="481.969" height="7" fill="#16a34a"><title>tree 90.94%</title></rect>
+<rect x="225" y="481" width="530.000" height="7" fill="#a855f7"><title>mlp 100.00%</title></rect>
+<rect x="225" y="490" width="273.281" height="7" fill="#c2410c"><title>bnn 51.56%</title></rect>
+<rect x="225" y="499" width="392.531" height="7" fill="#be123c"><title>random_search 74.06%</title></rect>
+<rect x="225" y="508" width="308.891" height="7" fill="#0891b2"><title>logic_softmax 58.28%</title></rect>
+<text x="14" y="552">implication</text>
+<rect x="225" y="528" width="526.688" height="7" fill="#173956"><title>bfl 99.38%</title></rect>
+<rect x="225" y="537" width="400.812" height="7" fill="#64748b"><title>lookup 75.62%</title></rect>
+<rect x="225" y="546" width="530.000" height="7" fill="#16a34a"><title>tree 100.00%</title></rect>
+<rect x="225" y="555" width="530.000" height="7" fill="#a855f7"><title>mlp 100.00%</title></rect>
+<rect x="225" y="564" width="489.422" height="7" fill="#c2410c"><title>bnn 92.34%</title></rect>
+<rect x="225" y="573" width="424.000" height="7" fill="#be123c"><title>random_search 80.00%</title></rect>
+<rect x="225" y="582" width="439.734" height="7" fill="#0891b2"><title>logic_softmax 82.97%</title></rect>
+<text x="14" y="626">equivalence</text>
+<rect x="225" y="602" width="521.719" height="7" fill="#173956"><title>bfl 98.44%</title></rect>
+<rect x="225" y="611" width="268.312" height="7" fill="#64748b"><title>lookup 50.62%</title></rect>
+<rect x="225" y="620" width="481.969" height="7" fill="#16a34a"><title>tree 90.94%</title></rect>
+<rect x="225" y="629" width="530.000" height="7" fill="#a855f7"><title>mlp 100.00%</title></rect>
+<rect x="225" y="638" width="273.281" height="7" fill="#c2410c"><title>bnn 51.56%</title></rect>
+<rect x="225" y="647" width="392.531" height="7" fill="#be123c"><title>random_search 74.06%</title></rect>
+<rect x="225" y="656" width="308.891" height="7" fill="#0891b2"><title>logic_softmax 58.28%</title></rect>
+<text x="14" y="700">parity_6</text>
+<rect x="225" y="676" width="425.656" height="7" fill="#173956"><title>bfl 80.31%</title></rect>
+<rect x="225" y="685" width="249.266" height="7" fill="#64748b"><title>lookup 47.03%</title></rect>
+<rect x="225" y="694" width="237.672" height="7" fill="#16a34a"><title>tree 44.84%</title></rect>
+<rect x="225" y="703" width="331.250" height="7" fill="#a855f7"><title>mlp 62.50%</title></rect>
+<rect x="225" y="712" width="236.844" height="7" fill="#c2410c"><title>bnn 44.69%</title></rect>
+<rect x="225" y="721" width="280.734" height="7" fill="#be123c"><title>random_search 52.97%</title></rect>
+<rect x="225" y="730" width="252.578" height="7" fill="#0891b2"><title>logic_softmax 47.66%</title></rect>
+<text x="14" y="774">majority_5</text>
+<rect x="225" y="750" width="456.297" height="7" fill="#173956"><title>bfl 86.09%</title></rect>
+<rect x="225" y="759" width="247.609" height="7" fill="#64748b"><title>lookup 46.72%</title></rect>
+<rect x="225" y="768" width="520.891" height="7" fill="#16a34a"><title>tree 98.28%</title></rect>
+<rect x="225" y="777" width="530.000" height="7" fill="#a855f7"><title>mlp 100.00%</title></rect>
+<rect x="225" y="786" width="520.062" height="7" fill="#c2410c"><title>bnn 98.12%</title></rect>
+<rect x="225" y="795" width="355.266" height="7" fill="#be123c"><title>random_search 67.03%</title></rect>
+<rect x="225" y="804" width="375.141" height="7" fill="#0891b2"><title>logic_softmax 70.78%</title></rect>
+<text x="14" y="848">mux_4_to_1</text>
+<rect x="225" y="824" width="410.750" height="7" fill="#173956"><title>bfl 77.50%</title></rect>
+<rect x="225" y="833" width="250.094" height="7" fill="#64748b"><title>lookup 47.19%</title></rect>
+<rect x="225" y="842" width="514.266" height="7" fill="#16a34a"><title>tree 97.03%</title></rect>
+<rect x="225" y="851" width="506.812" height="7" fill="#a855f7"><title>mlp 95.62%</title></rect>
+<rect x="225" y="860" width="356.922" height="7" fill="#c2410c"><title>bnn 67.34%</title></rect>
+<rect x="225" y="869" width="320.484" height="7" fill="#be123c"><title>random_search 60.47%</title></rect>
+<rect x="225" y="878" width="328.766" height="7" fill="#0891b2"><title>logic_softmax 62.03%</title></rect>
+<text x="14" y="922">random</text>
+<rect x="225" y="898" width="259.203" height="7" fill="#173956"><title>bfl 48.91%</title></rect>
+<rect x="225" y="907" width="269.969" height="7" fill="#64748b"><title>lookup 50.94%</title></rect>
+<rect x="225" y="916" width="269.969" height="7" fill="#16a34a"><title>tree 50.94%</title></rect>
+<rect x="225" y="925" width="260.031" height="7" fill="#a855f7"><title>mlp 49.06%</title></rect>
+<rect x="225" y="934" width="251.750" height="7" fill="#c2410c"><title>bnn 47.50%</title></rect>
+<rect x="225" y="943" width="293.156" height="7" fill="#be123c"><title>random_search 55.31%</title></rect>
+<rect x="225" y="952" width="274.109" height="7" fill="#0891b2"><title>logic_softmax 51.72%</title></rect>
+<text x="14" y="996">mixed</text>
+<rect x="225" y="972" width="386.734" height="7" fill="#173956"><title>bfl 72.97%</title></rect>
+<rect x="225" y="981" width="264.172" height="7" fill="#64748b"><title>lookup 49.84%</title></rect>
+<rect x="225" y="990" width="254.234" height="7" fill="#16a34a"><title>tree 47.97%</title></rect>
+<rect x="225" y="999" width="306.406" height="7" fill="#a855f7"><title>mlp 57.81%</title></rect>
+<rect x="225" y="1008" width="264.172" height="7" fill="#c2410c"><title>bnn 49.84%</title></rect>
+<rect x="225" y="1017" width="303.094" height="7" fill="#be123c"><title>random_search 57.19%</title></rect>
+<rect x="225" y="1026" width="269.969" height="7" fill="#0891b2"><title>logic_softmax 50.94%</title></rect>
+<text x="14" y="1070">half_adder</text>
+<rect x="225" y="1046" width="530.000" height="7" fill="#173956"><title>bfl 100.00%</title></rect>
+<rect x="225" y="1055" width="328.352" height="7" fill="#64748b"><title>lookup 61.95%</title></rect>
+<rect x="225" y="1064" width="530.000" height="7" fill="#16a34a"><title>tree 100.00%</title></rect>
+<rect x="225" y="1073" width="529.586" height="7" fill="#a855f7"><title>mlp 99.92%</title></rect>
+<rect x="225" y="1082" width="369.344" height="7" fill="#c2410c"><title>bnn 69.69%</title></rect>
+<rect x="225" y="1091" width="364.375" height="7" fill="#be123c"><title>random_search 68.75%</title></rect>
+<rect x="225" y="1100" width="355.680" height="7" fill="#0891b2"><title>logic_softmax 67.11%</title></rect>
+<text x="14" y="1144">full_adder</text>
+<rect x="225" y="1120" width="523.375" height="7" fill="#173956"><title>bfl 98.75%</title></rect>
+<rect x="225" y="1129" width="252.164" height="7" fill="#64748b"><title>lookup 47.58%</title></rect>
+<rect x="225" y="1138" width="530.000" height="7" fill="#16a34a"><title>tree 100.00%</title></rect>
+<rect x="225" y="1147" width="527.930" height="7" fill="#a855f7"><title>mlp 99.61%</title></rect>
+<rect x="225" y="1156" width="373.070" height="7" fill="#c2410c"><title>bnn 70.39%</title></rect>
+<rect x="225" y="1165" width="345.328" height="7" fill="#be123c"><title>random_search 65.16%</title></rect>
+<rect x="225" y="1174" width="297.711" height="7" fill="#0891b2"><title>logic_softmax 56.17%</title></rect>
+<text x="14" y="1218">addition_3bit</text>
+<rect x="225" y="1194" width="402.469" height="7" fill="#173956"><title>bfl 75.94%</title></rect>
+<rect x="225" y="1203" width="267.070" height="7" fill="#64748b"><title>lookup 50.39%</title></rect>
+<rect x="225" y="1212" width="470.996" height="7" fill="#16a34a"><title>tree 88.87%</title></rect>
+<rect x="225" y="1221" width="529.379" height="7" fill="#a855f7"><title>mlp 99.88%</title></rect>
+<rect x="225" y="1230" width="308.062" height="7" fill="#c2410c"><title>bnn 58.13%</title></rect>
+<rect x="225" y="1239" width="295.641" height="7" fill="#be123c"><title>random_search 55.78%</title></rect>
+<rect x="225" y="1248" width="337.047" height="7" fill="#0891b2"><title>logic_softmax 63.59%</title></rect>
+<text x="14" y="1292">multiplication_3bit</text>
+<rect x="225" y="1268" width="412.406" height="7" fill="#173956"><title>bfl 77.81%</title></rect>
+<rect x="225" y="1277" width="381.490" height="7" fill="#64748b"><title>lookup 71.98%</title></rect>
+<rect x="225" y="1286" width="506.260" height="7" fill="#16a34a"><title>tree 95.52%</title></rect>
+<rect x="225" y="1295" width="499.773" height="7" fill="#a855f7"><title>mlp 94.30%</title></rect>
+<rect x="225" y="1304" width="412.682" height="7" fill="#c2410c"><title>bnn 77.86%</title></rect>
+<rect x="225" y="1313" width="338.151" height="7" fill="#be123c"><title>random_search 63.80%</title></rect>
+<rect x="225" y="1322" width="378.453" height="7" fill="#0891b2"><title>logic_softmax 71.41%</title></rect>
+<text x="14" y="1366">less_than_3bit</text>
+<rect x="225" y="1342" width="428.141" height="7" fill="#173956"><title>bfl 80.78%</title></rect>
+<rect x="225" y="1351" width="293.984" height="7" fill="#64748b"><title>lookup 55.47%</title></rect>
+<rect x="225" y="1360" width="509.297" height="7" fill="#16a34a"><title>tree 96.09%</title></rect>
+<rect x="225" y="1369" width="516.750" height="7" fill="#a855f7"><title>mlp 97.50%</title></rect>
+<rect x="225" y="1378" width="451.328" height="7" fill="#c2410c"><title>bnn 85.16%</title></rect>
+<rect x="225" y="1387" width="340.359" height="7" fill="#be123c"><title>random_search 64.22%</title></rect>
+<rect x="225" y="1396" width="375.141" height="7" fill="#0891b2"><title>logic_softmax 70.78%</title></rect>
+<text x="14" y="1440">signal_unseen_context</text>
+<rect x="225" y="1416" width="522.547" height="7" fill="#173956"><title>bfl 98.59%</title></rect>
+<rect x="225" y="1425" width="240.984" height="7" fill="#64748b"><title>lookup 45.47%</title></rect>
+<rect x="225" y="1434" width="374.312" height="7" fill="#16a34a"><title>tree 70.62%</title></rect>
+<rect x="225" y="1443" width="528.344" height="7" fill="#a855f7"><title>mlp 99.69%</title></rect>
+<rect x="225" y="1452" width="237.672" height="7" fill="#c2410c"><title>bnn 44.84%</title></rect>
+<rect x="225" y="1461" width="383.422" height="7" fill="#be123c"><title>random_search 72.34%</title></rect>
+<rect x="225" y="1470" width="260.859" height="7" fill="#0891b2"><title>logic_softmax 49.22%</title></rect>
+<text x="14" y="1514">signal_independent_stream</text>
+<rect x="225" y="1490" width="472.031" height="7" fill="#173956"><title>bfl 89.06%</title></rect>
+<rect x="225" y="1499" width="390.047" height="7" fill="#64748b"><title>lookup 73.59%</title></rect>
+<rect x="225" y="1508" width="472.859" height="7" fill="#16a34a"><title>tree 89.22%</title></rect>
+<rect x="225" y="1517" width="483.625" height="7" fill="#a855f7"><title>mlp 91.25%</title></rect>
+<rect x="225" y="1526" width="457.125" height="7" fill="#c2410c"><title>bnn 86.25%</title></rect>
+<rect x="225" y="1535" width="452.156" height="7" fill="#be123c"><title>random_search 85.31%</title></rect>
+<rect x="225" y="1544" width="354.438" height="7" fill="#0891b2"><title>logic_softmax 66.88%</title></rect>
+<text x="14" y="1588">noisy_majority</text>
+<rect x="225" y="1564" width="488.594" height="7" fill="#173956"><title>bfl 92.19%</title></rect>
+<rect x="225" y="1573" width="252.578" height="7" fill="#64748b"><title>lookup 47.66%</title></rect>
+<rect x="225" y="1582" width="496.875" height="7" fill="#16a34a"><title>tree 93.75%</title></rect>
+<rect x="225" y="1591" width="492.734" height="7" fill="#a855f7"><title>mlp 92.97%</title></rect>
+<rect x="225" y="1600" width="462.094" height="7" fill="#c2410c"><title>bnn 87.19%</title></rect>
+<rect x="225" y="1609" width="394.188" height="7" fill="#be123c"><title>random_search 74.38%</title></rect>
+<rect x="225" y="1618" width="361.062" height="7" fill="#0891b2"><title>logic_softmax 68.12%</title></rect>
+</g>
+</svg>

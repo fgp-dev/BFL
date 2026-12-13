@@ -1,0 +1,24 @@
+name: Prepare release
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build --parallel
+      - run: ctest --test-dir build --output-on-failure
+      - run: git archive --prefix=BFL/ --format=tar.gz -o BFL-source.tar.gz HEAD
+      - run: sha256sum BFL-source.tar.gz > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BFL-source
+          path: |
+            BFL-source.tar.gz
+            SHA256SUMS

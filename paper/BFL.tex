@@ -1,0 +1,124 @@
+% Companion source reconstructed from the supplied preprint PDF.
+% The PDF is the authoritative manuscript. This re-typesetting is an abridgment.
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,booktabs}
+\title{BFL: Exact Boolean-Derivative Learning in Binary Logic Networks}
+\author{Facundo Gomez Prates\\Independent Researcher, Uruguay}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\noindent\textit{Reconstructed and abridged companion to version 1.0. See
+BFL.pdf for the authoritative manuscript.}
+
+\begin{abstract}
+BFL trains binary lookup-table networks by evaluating the exact effect of
+weight inversions on Hamming loss. The prototype uses 112 trainable bits
+and is evaluated on held-out Boolean inputs and noisy binary sequences.
+\end{abstract}
+
+\section{Boolean correction}
+Let $X$ be a binary input, $W$ a binary weight vector, $e_i$ a unit vector,
+and $T$ a binary target. Define
+\[
+ D_i=F(X,W)\oplus F(X,W\oplus e_i),\qquad E=F(X,W)\oplus T.
+\]
+The correction rule for one output is
+\[
+ W_i'=W_i\oplus(E\land D_i).
+\]
+For one trainable bit, $D=F(X,0)\oplus F(X,1)$. The new error is
+$E'=E\land\lnot D_i\leq E$. The result concerns a single output and
+a single candidate flip. Simultaneously flipping two zero weights in
+$F(W)=W_1\oplus W_2$ leaves the prediction at zero.
+
+\section{Exact batch loss change}
+For packed error and derivative bits,
+\[
+ B_i=\operatorname{popcount}(E\land D_i),\qquad
+ C_i=\operatorname{popcount}(\lnot E\land D_i).
+\]
+The exact loss change is $C_i-B_i$. The batch accepts an inversion
+only if $B_i>C_i$. Each accepted joint or coordinate move reduces the
+integer loss by at least one. At most $L(W_0)$ moves can be accepted
+starting at $W_0$. This gives finite descent on a fixed batch.
+
+\section{Lookup-table network}
+Each LUT with $k$ inputs has $2^k$ trainable bits. Shannon expansion uses
+$\operatorname{MUX}(a,b,q)=a\oplus((a\oplus b)\land q)$. The reference
+graph has eight inputs and 13 trainable LUTs. The first layer has eight
+three-input LUTs, the second layer has four three-input LUTs, and the
+output LUT has four inputs. The packed parameters occupy 14 bytes.
+\[
+\begin{array}{r|l@{\qquad}r|l}
+8&(0,1,2)&15&(1,3,7)\\
+9&(2,3,4)&16&(8,9,12)\\
+10&(4,5,6)&17&(10,11,13)\\
+11&(6,7,0)&18&(8,10,14)\\
+12&(0,3,6)&19&(9,11,15)\\
+13&(1,4,7)&20&(16,17,18,19)\\
+14&(0,2,5)&&
+\end{array}
+\]
+
+\section{Protocol}
+Use Python's pseudorandom generator with seed 123, 80 restarts, and at
+most 18 sweeps per restart. Shuffle all 112 coordinates each sweep.
+If no single move is accepted, try up to 120 random pairs and accept
+the first strict improvement. After every sweep select by validation
+loss, then training loss. Stop the restart on zero training loss or
+when no move was accepted.
+
+Shuffle the complete eight-bit input domain with seeds 42, 43, and 44.
+Use a 128/64/64 training/validation/test split for each seed. Targets are
+three-input parity, three-input majority, and
+\[
+ [(x_0\oplus x_1)\land(x_2\lor x_3)]
+ \oplus[(x_4\land x_5)\lor(x_6\oplus x_7)].
+\]
+Generate noisy parity and mixed streams with seeds 1, 2, and 3 and
+lengths 2048, 1024, and 2048. Flip targets independently with
+probability 0.05 and feed the generated target into the next context.
+Lookup uses the training-context majority with global-majority fallback
+for ties and unseen inputs. Copy predicts $x_0$.
+
+\section{Reported results in the supplied manuscript}
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Task & Seed 42 & Seed 43 & Seed 44 & Lookup mean & Copy mean \\
+\midrule
+Parity 3 & 100.00 & 100.00 & 100.00 & 47.40 & 51.56 \\
+Majority 3 & 100.00 & 100.00 & 100.00 & 46.88 & 76.04 \\
+Mixed 8 & 84.38 & 84.38 & 95.31 & 51.56 & 53.65 \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{lrrrrrr}
+\toprule
+Stream & Train & Validation & Test & Lookup & Copy & New contexts \\
+\midrule
+Parity & 95.17 & 95.12 & 95.07 & 94.53 & 52.54 & 17 \\
+Mixed & 91.46 & 92.48 & 91.36 & 94.82 & 54.69 & 5 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Limitations}
+The results cover small synthetic tasks. Search can stop at a nonzero-loss
+local optimum, and generalization depends on both topology and the search
+budget. A digital implementation could use multiplexers and binary storage
+alongside counters and search logic. Hardware latency and energy require
+measurements on a physical implementation.
+
+\begin{thebibliography}{4}
+\bibitem{akers} S. B. Akers Jr., On a theory of Boolean functions, 1959.
+doi:10.1137/0107041.
+\bibitem{binaryconnect} M. Courbariaux, Y. Bengio, J.-P. David,
+BinaryConnect, 2015. arXiv:1511.00363.
+\bibitem{bnn} M. Courbariaux, I. Hubara, D. Soudry, R. El-Yaniv,
+Y. Bengio, Binarized neural networks, 2016. arXiv:1602.02830.
+\bibitem{logic} F. Petersen, C. Borgelt, H. Kuehne, O. Deussen,
+Deep differentiable logic gate networks, 2022. arXiv:2210.08277.
+\end{thebibliography}
+\end{document}
