@@ -5,7 +5,7 @@
 
 BFL trains Boolean lookup-table (LUT) networks with binary parameters and binary
 activations. Each training proposal is an actual weight inversion. The optimizer
-measures its exact effect on Hamming loss. The [research preprint](paper/BFL.pdf)
+measures its exact effect on Hamming loss. The [research preprint](BFL.pdf)
 defines the reference circuit and experiments. The repository includes an
 independent Python reference and a packed C++20 implementation.
 
@@ -135,7 +135,7 @@ hardware synthesis and energy measurements remain research directions.
 
 Cite **Facundo Gomez Prates (2026), BFL: Exact Boolean-Derivative Learning in
 Binary Logic Networks, preprint v1.0**. Include the software revision and
-experiment configuration when citing software results. [Preprint](paper/BFL.pdf) · [CITATION.cff](CITATION.cff)
+experiment configuration when citing software results. [Preprint](BFL.pdf) · [CITATION.cff](CITATION.cff)
 
 - S. B. Akers Jr. On a theory of Boolean functions (1959). [DOI](https://doi.org/10.1137/0107041)
 - M. Courbariaux, Y. Bengio, and J.-P. David. BinaryConnect (2015). [arXiv](https://arxiv.org/abs/1511.00363)

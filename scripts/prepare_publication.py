@@ -26,11 +26,10 @@ benchmarks/paper.py
 benchmarks/performance.cpp
 cpp/bfl.cpp
 docs/implementation.md
-docs/owu.md
 docs/publication.md
 examples/xor.py
 include/bfl/bfl.hpp
-paper/BFL.pdf
+BFL.pdf
 paper/BFL.tex
 python/bfl.py
 results/README.md
@@ -74,7 +73,7 @@ def main():
         if path.is_symlink() or not path.is_file() or not path.resolve().is_relative_to(ROOT):
             raise SystemExit(f"Invalid publication file: {name}")
         data = path.read_bytes()
-        if name == "paper/BFL.pdf":
+        if name == "BFL.pdf":
             if hashlib.sha256(data).hexdigest() != PAPER_HASH:
                 raise SystemExit("Paper differs from the reviewed artifact.")
         elif any(pattern.search(data) for pattern in PATTERNS):
