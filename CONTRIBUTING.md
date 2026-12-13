@@ -7,5 +7,5 @@ reproducible entry point. Report differences in results and include unsuccessful
 runs that affect a conclusion.
 
 Use synthetic Boolean problems for examples and fixtures. Contributions should
-contain only material that can be distributed with this repository. Licensing
-terms for external contributions require the repository owner's decision.
+contain only material that can be distributed with this repository. The
+[Apache License 2.0](LICENSE) governs software contributions.

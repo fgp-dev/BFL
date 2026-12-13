@@ -142,4 +142,4 @@ experiment configuration when citing software results. [Preprint](paper/BFL.pdf)
 - M. Courbariaux et al. Binarized neural networks (2016). [arXiv](https://arxiv.org/abs/1602.02830)
 - F. Petersen et al. Deep differentiable logic gate networks (2022). [arXiv](https://arxiv.org/abs/2210.08277)
 
-Software licensing is pending the repository owner's authorization.
+BFL software is licensed under [Apache License 2.0](LICENSE).

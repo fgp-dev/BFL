@@ -103,15 +103,14 @@ for metadata and attachments. Its existing Content Credentials attachment
 records provenance. The export retains it with the original PDF. No private
 project directory was searched. The working repository's five legacy
 commits were inventoried by metadata only and are excluded from publication.
-Content auditing applies to the export's new history. No license has been
-added pending explicit owner authorization.
+Content auditing applies to the export's new history. The repository owner
+authorized Apache License 2.0 for the BFL software. [License](../LICENSE)
 
 ## Publish after owner review and authorization
 
 The following creates a fresh repository, reviews its first revision,
 and pushes only that new history. Replace the remote with the
-owner-approved empty repository. Add the owner's authorized license
-before public distribution.
+owner-approved empty repository.
 
 ```sh
 publication_dir=$(mktemp -d)

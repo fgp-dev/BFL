@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "Please cite the BFL research preprint and identify the software revision used."
 title: "BFL: Exact Boolean-Derivative Learning in Binary Logic Networks"
 type: software
+license: Apache-2.0
 authors:
   - family-names: Gomez Prates
     given-names: Facundo

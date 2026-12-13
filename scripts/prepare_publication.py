@@ -15,6 +15,7 @@ CHANGELOG.md
 CITATION.cff
 CMakeLists.txt
 CONTRIBUTING.md
+LICENSE
 README.md
 SECURITY.md
 benchmarks/additional.py
