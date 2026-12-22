@@ -143,3 +143,8 @@ experiment configuration when citing software results. [Preprint](BFL.pdf) · [C
 - F. Petersen et al. Deep differentiable logic gate networks (2022). [arXiv](https://arxiv.org/abs/2210.08277)
 
 BFL software is licensed under [Apache License 2.0](LICENSE).
+
+## Contact
+
+Interested in BFL research or collaboration? Feel free to open an issue or
+contact me via email at <facundogomezprates.dev@gmail.com>.
