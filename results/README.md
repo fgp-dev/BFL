@@ -19,6 +19,10 @@
   accuracy. [Environment](environment.json) records the CPU, compiler, flags,
   and configurations. [Peak RSS](performance-peak-rss-kib.txt) is GNU time's
   peak resident memory in KiB for the complete C++ benchmark process.
+- [LUT update CSV](luts.csv) compares `fit` with `fit_luts` for 20 seeds per task at
+  16 and 32 inputs with a random layered circuit per seed. All methods use three
+  restarts, except the `20x_restarts` rows, which use 60 to approach the time of `fit`.
+  Generate it with `python3 benchmarks/luts.py`. Timings are from an Apple Silicon Mac.
 
 The C++ scaling suite uses a fixed three-bit parity target, synthetic layered
 topologies, and disjoint input ranges. Results on that suite describe

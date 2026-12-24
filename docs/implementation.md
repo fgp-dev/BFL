@@ -16,6 +16,15 @@ test set after model selection. Use `Circuit.derivative` to calculate the
 per-output packed sensitivity of any parameter. `Circuit.serialize` writes
 JSON with a versioned topology and little-endian packed parameter hex.
 
+`fit_luts(train, validation)` is an alternative optimizer. Inverting entry `i` of
+a LUT only affects the examples that select it, so
+`D_entry = D_LUT AND selected_i`. One downstream pass gives the exact derivative
+of every entry in that LUT. The entries touch disjoint examples, so their loss
+changes add exactly and are applied together. `ties=True` also flips
+zero-change entries with probability 1/2. It is slower and off by default. Training loss never increases. It has no
+pair moves and is Python only. `fit` remains the preprint protocol.
+`benchmarks/luts.py` compares both.
+
 ## C++20
 
 Include `bfl/bfl.hpp` and link the CMake target `bfl`. Construct a

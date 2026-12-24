@@ -22,6 +22,7 @@ benchmarks/additional.py
 benchmarks/baselines.py
 benchmarks/logic.py
 benchmarks/logic_baseline.py
+benchmarks/luts.py
 benchmarks/paper.py
 benchmarks/performance.cpp
 cpp/bfl.cpp
@@ -39,6 +40,7 @@ results/additional.csv
 results/environment.json
 results/logic-summary.csv
 results/logic.csv
+results/luts.csv
 results/paper.csv
 results/paper.json
 results/performance-peak-rss-kib.txt
