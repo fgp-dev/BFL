@@ -3,6 +3,13 @@ from dataclasses import dataclass
 import random
 
 
+def _lookup(table, selectors, mask):
+    values = [mask if (table >> i) & 1 else 0 for i in range(1 << len(selectors))]
+    for q in selectors:
+        values = [a ^ ((a ^ b) & q) for a, b in zip(values[::2], values[1::2])]
+    return values[0]
+
+
 @dataclass(frozen=True)
 class Circuit:
     inputs: int
@@ -48,6 +55,48 @@ class Circuit:
             raise ValueError("invalid coordinate")
         return tuple(a ^ b for a, b in zip(self.evaluate(weights, packed, mask),
                      self.evaluate(weights ^ (1 << coordinate), packed, mask)))
+
+    def tables(self, weights):
+        """Split packed weights into one truth table per LUT."""
+        result = []
+        for parents in self.wiring:
+            size = 1 << len(parents)
+            result.append(weights & ((1 << size) - 1))
+            weights >>= size
+        return result
+
+    def join(self, tables):
+        weights = offset = 0
+        for parents, table in zip(self.wiring, tables):
+            weights |= table << offset
+            offset += 1 << len(parents)
+        return weights
+
+    def signals(self, tables, packed, mask):
+        """Return every input and LUT output plane."""
+        signals = list(packed)
+        for parents, table in zip(self.wiring, tables):
+            signals.append(_lookup(table, [signals[p] for p in parents], mask))
+        return signals
+
+    def lut_derivative(self, tables, signals, mask, node):
+        """Output changes caused by inverting the whole output of one LUT."""
+        changed = {self.inputs + node: signals[self.inputs + node] ^ mask}
+        for index in range(node + 1, len(self.wiring)):
+            parents = self.wiring[index]
+            if any(p in changed for p in parents):
+                value = _lookup(tables[index], [changed.get(p, signals[p]) for p in parents], mask)
+                if value != signals[self.inputs + index]:
+                    changed[self.inputs + index] = value
+        return tuple((changed.get(p, signals[p]) ^ signals[p]) & mask for p in self.outputs)
+
+    def selections(self, signals, mask, node):
+        """For each truth-table entry of a LUT, the examples that read it."""
+        planes = [mask]
+        for parent in self.wiring[node]:
+            q = signals[parent]
+            planes = [p & ~q for p in planes] + [p & q for p in planes]
+        return planes
 
     def serialize(self, weights):
         import json
@@ -161,5 +210,61 @@ def fit(train, valid, *, seed=123, restarts=80, sweeps=18, pairs=120, audit=True
             if audit:
                 trace.append((restart, sweep, loss, score[0]))
             if loss == 0 or not moved:
+                break
+    return best[1], statistics, trace
+
+
+def fit_luts(train, valid, *, seed=123, restarts=80, sweeps=18, ties=False, audit=True):
+    """Coordinate descent that updates all entries of one LUT per proposal.
+
+    An entry only affects the examples that select it, so its exact derivative is
+    the LUT derivative AND that selection. Entries of one LUT touch disjoint
+    examples, so their loss changes add up exactly and can be applied together.
+    With ties, zero-change entries flip with probability 1/2 to cross plateaus.
+    """
+    circuit = train.circuit
+    if valid.circuit != circuit or min(restarts, sweeps) < 1:
+        raise ValueError("invalid training configuration")
+    rng = random.Random(seed)
+    best = None
+    statistics = dict(lut_derivatives=0, accepted=0, tied=0, rejected=0)
+    trace = []
+    for restart in range(restarts):
+        tables = circuit.tables(rng.getrandbits(circuit.bits))
+        signals = circuit.signals(tables, train.inputs, train.mask)
+        errors = tuple(signals[p] ^ t for p, t in zip(circuit.outputs, train.targets))
+        loss = sum(e.bit_count() for e in errors)
+        for sweep in range(sweeps):
+            moved = False
+            order = list(range(len(tables)))
+            rng.shuffle(order)
+            for node in order:
+                derivative = circuit.lut_derivative(tables, signals, train.mask, node)
+                statistics["lut_derivatives"] += 1
+                flips = 0
+                for entry, selected in enumerate(circuit.selections(signals, train.mask, node)):
+                    benefit = sum((e & d & selected).bit_count() for e, d in zip(errors, derivative))
+                    cost = sum((~e & d & selected).bit_count() for e, d in zip(errors, derivative))
+                    if benefit > cost:
+                        flips |= 1 << entry
+                        loss += cost - benefit
+                        moved = True
+                        statistics["accepted"] += 1
+                    elif ties and benefit == cost and rng.getrandbits(1):
+                        flips |= 1 << entry
+                        statistics["tied"] += 1
+                    else:
+                        statistics["rejected"] += 1
+                if flips:
+                    tables[node] ^= flips
+                    signals = circuit.signals(tables, train.inputs, train.mask)
+                    errors = tuple(signals[p] ^ t for p, t in zip(circuit.outputs, train.targets))
+            weights = circuit.join(tables)
+            score = (valid.loss(weights), loss)
+            if best is None or score < best[0]:
+                best = (score, weights)
+            if audit:
+                trace.append((restart, sweep, loss, score[0]))
+            if loss == 0 or not (moved or ties):
                 break
     return best[1], statistics, trace
